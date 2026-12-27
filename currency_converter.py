@@ -26,7 +26,11 @@ def main():
     rates = get_exchange_rates()
     print("Available currencies:", ', '.join(rates.keys()))
 
-    amount = float(input("Enter the amount to convert: "))
+    try:
+        amount = float(input("Enter the amount to convert: "))
+    except ValueError:
+        print("Error: Please enter a valid number.")
+        return
     from_currency = input("Enter the currency code to convert from (e.g., USD, EUR): ").upper()
     to_currency = input("Enter the currency code to convert to (e.g., USD, EUR): ").upper()
 
